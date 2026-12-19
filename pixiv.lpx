@@ -1,0 +1,24 @@
+#!name=Pixiv 去广告（伪会员）
+#!desc=搬运 ddgksf2013/pixivAds.js 到 Loon。它并不删除广告数据：在 /auth/token 响应里把 is_premium 改成 true（根节点与 response.user 各一处），伪造大会员身份让客户端隐藏底部广告位，服务端一旦校验就会失效
+#!author=Doubao
+#!date=2026-12-19
+#!tag=去广告
+#!type=normal
+#!loon_version=3.5.1(983)
+
+[Script]
+
+# 原脚本（QX 风格 $response / $done，Loon 可直接跑）。GitHub 不通时换成下面注释里的镜像
+http-response ^https?:\/\/oauth\.secure\.pixiv\.net\/auth\/token script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js, requires-body=true, max-size=-1, timeout=60, tag=PixivPremium
+
+# 你给的 script.hub 链接用的就是该镜像
+# script-path=https://script.hub/file/_start_/https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js/_end_/pixivAds.js
+
+[Rewrite]
+
+# 等价精简写法，不依赖远程脚本。要用就把上面 [Script] 那行注释掉、放开本行
+# ^https?:\/\/oauth\.secure\.pixiv\.net\/auth\/token response-body-json-jq '.user.is_premium=true|.response.user.is_premium=true'
+
+[Mitm]
+
+hostname = %APPEND% oauth.secure.pixiv.net
