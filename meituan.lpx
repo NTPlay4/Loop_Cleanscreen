@@ -1,0 +1,23 @@
+#!name=美团外卖 开屏广告拦截
+#!desc=在连接层直接丢弃美团广告创意请求（/bizad/ 全路径，含 brandCpt 开屏与 ka_bjcpm），并掐断广告监测 dreport.meituan.net，使开屏拿不到素材、不弹广告、无右上角倒计时
+#!author=Doubao
+#!date=2026-12-19
+#!tag=去广告
+#!type=normal
+#!loon_version=3.5.1(983)
+
+[Rule]
+
+# 开屏/品牌广告创意，实测样本：
+#   https://img.meituan.net/bizad/bizad_brandCpt_1796720174095674.jpg.webp@1284w_1l
+#   https://p1.meituan.net/315.0.100/bizad/bizad_ka_bjcpm_xxx.png.webp
+# 忽略尺寸前缀与 @1284w_1l 尾缀，任意 p0-p3/img 节点、任意创意 ID 全命中
+URL-REGEX,^https?:\/\/[a-z0-9-]+\.meituan\.net\/(?:\d+\.\d+\.\d+\/)?bizad\/,REJECT-DROP
+
+# 广告曝光/点击监测上报
+DOMAIN,dreport.meituan.net,REJECT-DICT
+
+[Mitm]
+
+# 仅解密图片 CDN；美团接口走 shark-wm 私有隧道且有证书绑定，切勿加入
+hostname = %APPEND% p0.meituan.net, p1.meituan.net, p2.meituan.net, p3.meituan.net, img.meituan.net
