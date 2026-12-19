@@ -9,10 +9,10 @@
 [Script]
 
 # 原脚本（QX 风格 $response / $done，Loon 可直接跑）。GitHub 不通时换成下面注释里的镜像
-http-response ^https?:\/\/oauth\.secure\.pixiv\.net\/auth\/token script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js, requires-body=true, max-size=-1, timeout=60, tag=PixivPremium
+http-response ^https?:\/\/oauth\.secure\.pixiv\.net\/auth\/token script-path=https://raw.githubusercontent.com/NTPlay4/Loop_Cleanscreen/refs/heads/main/js/pixivAds.js, requires-body=true, max-size=-1, timeout=60, tag=PixivPremium
 
 # 你给的 script.hub 链接用的就是该镜像
-# script-path=https://script.hub/file/_start_/https://raw.githubusercontent.com/ddgksf2013/Scripts/master/pixivAds.js/_end_/pixivAds.js
+# script-path=https://script.hub/file/_start_/https://raw.githubusercontent.com/NTPlay4/Loop_Cleanscreen/refs/heads/main/js/pixivAds.js/_end_/pixivAds.js
 
 [Rewrite]
 
